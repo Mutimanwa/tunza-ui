@@ -1,0 +1,321 @@
+
+#page-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #4f46e5, #22d3ee);
+  box-shadow: 0 0 10px rgba(79, 70, 229, 0.6);
+  z-index: 9999;
+  transition: width 0.4s ease;
+}
+
+/* Styles de base */
+.messaging-wrapper {
+  height: calc(100vh - var(--header-height));
+  background-color: #f5f7fb;
+}
+
+
+.conversation-panel,
+.chat-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile specific */
+@media (max-width: 767.98px) {
+  .mobile-messaging-header {
+    top: 0;
+    z-index: 1020;
+  }
+
+  .conversation-panel {
+    display: flex !important;
+  }
+
+  .chat-panel {
+    display: none !important;
+  }
+
+  .chat-panel.active {
+    display: flex !important;
+  }
+
+  .conversation-panel.hidden {
+    display: none !important;
+  }
+}
+
+/* Styles des conversations */
+
+.conversation-group {
+  margin-bottom: 1rem;
+}
+
+.conversation-group-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.scroll550 {
+  height: 500px;
+  overflow: hidden;
+  overflow-y: scroll;
+}
+
+.conversation-list {
+  scrollbar-width: thin;
+  scrollbar-color: #dee2e6 transparent;
+}
+
+.conversation-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.conversation-list::-webkit-scrollbar-thumb {
+  background-color: #dee2e6;
+  border-radius: 3px;
+}
+
+.active-conversation {
+  background-color: #e9f5ff !important;
+  border-left: 3px solid #0d6efd !important;
+}
+
+.chat-messages {
+  background-color: #f0f4f8;
+  display: flex;
+  flex-direction: column;
+  background-blend-mode: overlay;
+}
+
+.message {
+  max-width: 75%;
+}
+
+.message.received {
+  align-self: flex-start;
+}
+
+.message.sent {
+  align-self: flex-end;
+}
+
+.message-content {
+  padding: 10px 15px;
+  position: relative;
+}
+
+.message.received .message-content {
+  background: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-radius: 0 12px 12px 12px;
+}
+
+.message.sent .message-content {
+  background: #0d6efd;
+  color: white;
+  border-radius: 12px 12px 0 12px;
+}
+
+.message-time {
+  display: block;
+  font-size: 0.75rem;
+  margin-top: 5px;
+  text-align: right;
+}
+
+.attachment-card {
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 5px;
+}
+
+.message-input {
+  border-radius: 20px;
+  padding: 10px 15px;
+}
+
+.status-indicator::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #28a745;
+  margin-right: 5px;
+}
+
+/* search  */
+.search-box {
+  position: relative;
+}
+.search-icon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+}
+.table-hover tbody tr {
+  transition: all 0.2s;
+}
+.table-hover tbody tr:hover {
+  background-color: rgba(13, 110, 253, 0.03);
+}
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.team_members {
+  height: 300px;
+}
+
+.teleconsultation-module {
+  --primary-color: #4361ee;
+  --secondary-color: #3f37c9;
+  --success-color: #4cc9f0;
+  --danger-color: #f72585;
+}
+
+/* Carrousel médecins */
+.doctors-carousel .doctor-card {
+  text-align: center;
+  padding: 15px;
+  border-radius: 10px;
+  transition: all 0.3s;
+  border: 1px solid #e9ecef;
+}
+.doctors-carousel .doctor-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+.doctor-avatar {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  border: 3px solid white;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+.doctor-status {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+.doctor-status.online {
+  background: var(--success-color);
+}
+.doctor-status.offline {
+  background: var(--danger-color);
+}
+
+/* Sélecteur de symptômes */
+.symptoms-tags {
+  min-height: 60px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.symptom-tag {
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+}
+.symptom-tag .remove-tag {
+  margin-left: 5px;
+  cursor: pointer;
+  color: var(--danger-color);
+}
+.symptoms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+.symptom-btn {
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  transition: all 0.2s;
+  text-align: center;
+  font-size: 0.85rem;
+}
+.symptom-btn:hover,
+.symptom-btn.active {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+/* Zone de consultation */
+.consultation-container {
+  position: relative;
+  height: calc(100% - 70px);
+}
+.video-container {
+  position: relative;
+}
+/* .video-controls {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+} */
+.chat-container {
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+.chat-messages {
+  flex: 1;
+  max-height: 510px;
+  overflow-y: auto;
+  padding: 15px;
+}
+.chat-input {
+  border-top: 1px solid #e9ecef;
+  padding: 10px;
+}
+
+/* Animation texte */
+.animate-typing {
+  position: relative;
+}
+.animate-typing::after {
+  content: "|";
+  animation: blink 1s infinite;
+}
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
