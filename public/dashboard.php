@@ -4,18 +4,28 @@
  * Affiche un résumé des patients et consultations.
  */
 
+// Démarrer la session
+session_start();
+
+// Vérifier si l'utilisateur est connecté
+if (!isset($_SESSION['token']) || empty($_SESSION['token'])) {
+    header('Location: login.php');
+    exit;
+}
+
 include 'header.php';
 require_once '../shared/Helpers/ApiHelper.php';
 
 // TODO: Vérifier la session utilisateur
+$token = $_SESSION['token'];
 $tenantId = $_SESSION['tenantId'] ?? 1;
 
 // Récupérer le nombre de patients
-$patientsResponse = ApiHelper::get('/patients', ['tenantId' => $tenantId]);
+$patientsResponse = ApiHelper::get('/patients', ['tenantId' => $tenantId], $token);
 $patientsCount = is_array($patientsResponse['data']) ? count($patientsResponse['data']) : 0;
 
 // Récupérer le nombre de consultations
-$consultationsResponse = ApiHelper::get('/consultations', ['tenantId' => $tenantId]);
+$consultationsResponse = ApiHelper::get('/consultations', ['tenantId' => $tenantId], $token);
 $consultationsCount = is_array($consultationsResponse['data']) ? count($consultationsResponse['data']) : 0;
 ?>
           <!-- App body starts -->

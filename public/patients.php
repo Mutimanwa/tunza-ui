@@ -4,11 +4,20 @@
  * Affiche la liste des patients et permet d'en ajouter.
  */
 
+// Démarrer la session
+session_start();
+
+// Vérifier si l'utilisateur est connecté
+if (!isset($_SESSION['token']) || empty($_SESSION['token'])) {
+    header('Location: login.php');
+    exit;
+}
+
 include 'header.php';
 require_once '../shared/Helpers/ApiHelper.php';
 
 // TODO: Vérifier la session
-$token = $_SESSION['token'] ?? null;
+$token = $_SESSION['token'];
 $tenantId = $_SESSION['tenantId'] ?? 1;
 
 // Gestion de l'ajout de patient
@@ -24,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_patient'])) {
         'adresse' => $_POST['adresse']
     ];
 
-    $response = ApiHelper::post('/patients', $patientData, ['tenantId' => $tenantId]);
+    $response = ApiHelper::post('/patients', $patientData, $token);
     if ($response['status'] === 200) {
         $message = 'Patient ajouté avec succès.';
     } else {
@@ -33,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_patient'])) {
 }
 
 // Récupération de la liste des patients
-$patientsResponse = ApiHelper::get('/patients', ['tenantId' => $tenantId]);
+$patientsResponse = ApiHelper::get('/patients', [], $token);
 $patients = $patientsResponse['data'] ?? [];
 ?>
 

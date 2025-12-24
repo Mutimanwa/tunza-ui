@@ -262,7 +262,7 @@
               <hr class="dropdown-divider my-1">
             </li>
             <li>
-              <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="index.html">
+              <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="logout.php">
                 <i class="ri-logout-box-r-line me-2"></i> Déconnexion
               </a>
             </li>

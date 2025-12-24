@@ -4,10 +4,20 @@
  * Affiche les consultations et permet d'en ajouter.
  */
 
+// Démarrer la session
+session_start();
+
+// Vérifier si l'utilisateur est connecté
+if (!isset($_SESSION['token']) || empty($_SESSION['token'])) {
+    header('Location: login.php');
+    exit;
+}
+
 include 'header.php';
 require_once '../shared/Helpers/ApiHelper.php';
 
 // TODO: Vérifier la session
+$token = $_SESSION['token'];
 $tenantId = $_SESSION['tenantId'] ?? 1;
 $patientId = $_GET['patientId'] ?? null;
 
@@ -23,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_consultation'])) 
         'observationMedicale' => $_POST['observationMedicale']
     ];
 
-    $response = ApiHelper::post('/consultations', $consultationData, ['tenantId' => $tenantId]);
+    $response = ApiHelper::post('/consultations', $consultationData, $token);
     if ($response['status'] === 200) {
         $message = 'Consultation ajoutée avec succès.';
     } else {
@@ -33,14 +43,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_consultation'])) 
 
 // Récupération des consultations
 if ($patientId) {
-    $consultationsResponse = ApiHelper::get('/consultations/patient/' . $patientId, ['tenantId' => $tenantId]);
+    $consultationsResponse = ApiHelper::get('/consultations/patient/' . $patientId, [], $token);
 } else {
-    $consultationsResponse = ApiHelper::get('/consultations', ['tenantId' => $tenantId]);
+    $consultationsResponse = ApiHelper::get('/consultations', [], $token);
 }
 $consultations = $consultationsResponse['data'] ?? [];
 
 // Récupération des patients pour le dropdown
-$patientsResponse = ApiHelper::get('/patients', ['tenantId' => $tenantId]);
+$patientsResponse = ApiHelper::get('/patients', [], $token);
 $patients = $patientsResponse['data'] ?? [];
 ?>
 

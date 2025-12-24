@@ -11,6 +11,12 @@ session_start();
 define('API_BASE_URL', 'http://localhost:8080/api/v1'); // URL de tunza-api
 define('TENANT_ID', 1); // TODO: Récupérer depuis session utilisateur
 
+// Vérification de l'authentification
+if (!isset($_SESSION['token']) && $_GET['page'] !== 'login') {
+    header('Location: index.php?page=login');
+    exit;
+}
+
 // Routage simple basé sur $_GET['page']
 $page = $_GET['page'] ?? 'dashboard';
 
@@ -24,6 +30,10 @@ switch ($page) {
     case 'consultations':
         require 'public/consultations.php';
         break;
+    case 'logout':
+        session_destroy();
+        header('Location: index.php?page=login');
+        exit;
     case 'dashboard':
     default:
         require 'public/dashboard.php';

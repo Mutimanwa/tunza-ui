@@ -4,6 +4,9 @@
  * Permet à l'utilisateur de se connecter via l'API.
  */
 
+// Démarrer la session
+session_start();
+
 require_once '../shared/Helpers/ApiHelper.php';
 
 $message = '';
@@ -23,6 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // TODO: Stocker le token JWT en session
         $_SESSION['token'] = $response['data']['token'] ?? '';
         $_SESSION['user'] = $response['data']['user'] ?? [];
+        $_SESSION['tenantId'] = $tenantId;
         header('Location: index.php?page=dashboard');
         exit;
     } else {
