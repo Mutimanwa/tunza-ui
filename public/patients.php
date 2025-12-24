@@ -8,6 +8,7 @@ include 'header.php';
 require_once '../shared/Helpers/ApiHelper.php';
 
 // TODO: Vérifier la session
+$token = $_SESSION['token'] ?? null;
 $tenantId = $_SESSION['tenantId'] ?? 1;
 
 // Gestion de l'ajout de patient

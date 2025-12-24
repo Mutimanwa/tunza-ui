@@ -9,13 +9,13 @@
   <!-- Meta -->
   <meta property="og:description" content="Système complet de gestion hospitalière">
   <meta property="og:type" content="Website">
-  <link rel="shortcut icon" href="../assets/images/favi.png">
+  <link rel="shortcut icon" href="public/assets/images/favi.png">
 
   <!-- PWA Meta Tags -->
   <meta name="theme-color" content="#0d6efd">
   <meta name="description" content="Système complet de gestion hospitalière ">
-  <link rel="manifest" href="/KIRA/manifest.json">
-  <link rel="apple-touch-icon" href="/KIRA/assets/images/favi.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="public/assets/images/favi.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="TUNZA">
@@ -27,33 +27,33 @@
     rel="stylesheet"> -->
 
   <!-- service worker -->
-  <script src="/KIRA/pwa-register.js"></script>
-  <!-- <script src="/KIRA/pwa-install-prompt.js"></script> -->
+  <script src="pwa-register.js"></script>
+  <!-- <script src="pwa-install-prompt.js"></script> -->
 
 
   <!-- ************************* CSS Files ************************** -->
-  <link rel="stylesheet" href="../assets/fonts/remix/remixicon.css">
-  <link rel="stylesheet" href="../assets/css/main.min.css">
-  <link rel="stylesheet" href="../assets/css/custom.css">
+  <link rel="stylesheet" href="public/assets/fonts/remix/remixicon.css">
+  <link rel="stylesheet" href="public/assets/css/main.min.css">
+  <link rel="stylesheet" href="public/assets/css/custom.css">
 
 
   <!-- ************************* Vendor Css Files ************************* -->
-  <link rel="stylesheet" href="../assets/vendor/dropzone/dropzone.min.css">
+  <link rel="stylesheet" href="public/assets/vendor/dropzone/dropzone.min.css">
   <!-- Scrollbar CSS -->
-  <link rel="stylesheet" href="../assets/vendor/overlay-scroll/OverlayScrollbars.min.css">
+  <link rel="stylesheet" href="public/assets/vendor/overlay-scroll/OverlayScrollbars.min.css">
   <!-- VENDORS -->
-  <link rel="stylesheet" href="../assets/vendor/datatables/dataTables.bs5.css">
-  <link rel="stylesheet" href="../assets/vendor/datatables/dataTables.bs5-custom.css">
-  <link rel="stylesheet" href="../assets/vendor/calendar/css/custom.css">
-  <link rel="stylesheet" href="../assets/vendor/calendar/css/main.min.css">
+  <link rel="stylesheet" href="public/assets/vendor/datatables/dataTables.bs5.css">
+  <link rel="stylesheet" href="public/assets/vendor/datatables/dataTables.bs5-custom.css">
+  <link rel="stylesheet" href="public/assets/vendor/calendar/css/custom.css">
+  <link rel="stylesheet" href="public/assets/vendor/calendar/css/main.min.css">
 
-  <link rel="stylesheet" href="../assets/vendor/owlcarousel/owl.carousel.min.css">
-  <link rel="stylesheet" href="../assets/vendor/owlcarousel/owl.theme.css">
+  <link rel="stylesheet" href="public/assets/vendor/owlcarousel/owl.carousel.min.css">
+  <link rel="stylesheet" href="public/assets/vendor/owlcarousel/owl.theme.css">
   <!-- Quill Editor -->
-  <link rel="stylesheet" href="../assets/vendor/quill/quill.core.css">
+  <link rel="stylesheet" href="public/assets/vendor/quill/quill.core.css">
 
   <!-- Date Range CSS -->
-  <link rel="stylesheet" href="../assets/vendor/daterange/daterange.css">
+  <link rel="stylesheet" href="public/assets/vendor/daterange/daterange.css">
 </head>
 
 <body>
@@ -140,11 +140,11 @@
       <!-- App brand starts -->
       <div class="app-brand ms-2">
         <a href="dashboard.php" class="d-lg-flex d-none align-items-center">
-          <img src="../assets/images/favi.png" class="logo bg-white rounded-circle" height="38px" alt="TUNZA">
+          <img src="public/assets/images/favi.png" class="logo bg-white rounded-circle" height="38px" alt="TUNZA">
           <span class="lead fw-bold text-white fs-3 ms-1">TUNZA</span>
         </a>
         <a href="dashboard.php" class="d-lg-none d-md-block">
-          <img src="../assets/images/favi.png" class="logo bg-white rounded-circle" height="33px" alt="TUNZA">
+          <img src="public/assets/images/favi.png" class="logo bg-white rounded-circle" height="33px" alt="TUNZA">
         </a>
       </div>
       <!-- App brand ends -->
@@ -166,7 +166,7 @@
           <div class="dropdown">
             <a class="dropdown-toggle d-flex align-items-center text-decoration-none mt-1" href="#" role="button"
               data-bs-toggle="dropdown">
-              <img src="../assets/images/flags/1x1/fr.svg" class="flag-icon rounded-circle" width="25" alt="FR">
+              <img src="public/assets/images/flags/1x1/fr.svg" class="flag-icon rounded-circle" width="25" alt="FR">
             </a>
             <ul class="dropdown-menu dropdown-menu-end shadow-sm py-2">
               <li>
@@ -174,13 +174,13 @@
               </li>
               <li>
                 <a class="dropdown-item d-flex align-items-center py-2" href="#">
-                  <img src="../assets/images/flags/1x1/us.svg" class="flag-icon me-2" width="20" alt="EN">
+                  <img src="public/assets/images/flags/1x1/us.svg" class="flag-icon me-2" width="20" alt="EN">
                   <span>English</span>
                 </a>
               </li>
               <li>
                 <a class="dropdown-item d-flex align-items-center py-2" href="#">
-                  <img src="../assets/images/flags/1x1/br.svg" class="flag-icon me-2" width="20" alt="ES">
+                  <img src="public/assets/images/flags/1x1/br.svg" class="flag-icon me-2" width="20" alt="ES">
                   <span>Español</span>
                 </a>
               </li>
@@ -284,7 +284,7 @@
 
         <!-- Sidebar profile starts -->
         <div class="sidebar-profile">
-          <img src="../assets/images/user4.png" class="img-shadow img-3x me-3 rounded-5" alt="Hospital Admin Templates">
+          <img src="public/assets/images/user4.png" class="img-shadow img-3x me-3 rounded-5" alt="Hospital Admin Templates">
           <div class="m-0">
             <h5 class="mb-1 profile-name text-nowrap text-truncate">Dr. James Bruton</h5>
             <p class="m-0 small profile-name text-nowrap text-truncate">Dept Admin</p>
