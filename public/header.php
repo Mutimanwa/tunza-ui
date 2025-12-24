@@ -307,7 +307,7 @@
             <!-- 1. Gestion des Patients -->
             <li class="divider mx-3 my-2 text-muted"> <span class="menu-text">Gestion des </span>Patients</li>
             <li class="treeview">
-              <a href="#"><i class="ri-user-line"></i><span class="menu-text">Dossier Patient</span></a>
+              <a href="index.php?page=patients"><i class="ri-user-line"></i><span class="menu-text">Dossier Patient</span></a>
               <ul class="treeview-menu">
                 <li><a href="patients-list.php">Liste des patients</a></li>
                 <li><a href="admission-patient.php">Admission</a></li>
@@ -331,7 +331,7 @@
             <li class="divider mx-3 my-2 text-muted "><span class="menu-text">Services</span> Cliniques</li>
 
             <li class="treeview">
-              <a href="#"><i class="ri-stethoscope-line"></i><span class="menu-text">Consultations</span></a>
+              <a href="index.php?page=consultations"><i class="ri-stethoscope-line"></i><span class="menu-text">Consultations</span></a>
               <ul class="treeview-menu">
                 <li><a href="consultations-generales.php">Générales</a></li>
                 <li><a href="consultations-specialistes.php">Spécialistes</a></li>

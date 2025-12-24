@@ -1,5 +1,22 @@
-<?php 
+<?php
+/**
+ * Page de tableau de bord pour TUNZA UI.
+ * Affiche un résumé des patients et consultations.
+ */
+
 include 'header.php';
+require_once '../shared/Helpers/ApiHelper.php';
+
+// TODO: Vérifier la session utilisateur
+$tenantId = $_SESSION['tenantId'] ?? 1;
+
+// Récupérer le nombre de patients
+$patientsResponse = ApiHelper::get('/patients', ['tenantId' => $tenantId]);
+$patientsCount = is_array($patientsResponse['data']) ? count($patientsResponse['data']) : 0;
+
+// Récupérer le nombre de consultations
+$consultationsResponse = ApiHelper::get('/consultations', ['tenantId' => $tenantId]);
+$consultationsCount = is_array($consultationsResponse['data']) ? count($consultationsResponse['data']) : 0;
 ?>
           <!-- App body starts -->
           <div class="app-body">
@@ -10,35 +27,35 @@ include 'header.php';
                 <div class="card mb-3 bg-2">
                   <div class="card-body">
                     <div class="py-4 px-3 text-white">
-                      <h6>Good Morning,</h6>
-                      <h2>Calvin Dev</h2>
-                      <h5>Your schedule today.</h5>
+                      <h6>Bonjour,</h6>
+                      <h2><?php echo htmlspecialchars($_SESSION['user']['nom'] ?? 'Utilisateur'); ?></h2>
+                      <h5>Votre tableau de bord TUNZA.</h5>
                       <div class="mt-4 row g-3">
                         <div class="col-xl-3 d-flex align-items-center">
                           <div class="icon-box lg bg-arctic rounded-3 me-3">
-                            <i class="ri-surgical-mask-line fs-4"></i>
+                            <i class="ri-user-line fs-4"></i>
                           </div>
                           <div class="d-flex flex-column">
-                            <h2 class="m-0 lh-1">9</h2>
+                            <h2 class="m-0 lh-1"><?php echo $patientsCount; ?></h2>
                             <p class="m-0">Patients</p>
                           </div>
                         </div>
                         <div class="col-xl-3 d-flex align-items-center">
                           <div class="icon-box lg bg-lime rounded-3 me-3">
-                            <i class="ri-lungs-line fs-4"></i>
+                            <i class="ri-stethoscope-line fs-4"></i>
                           </div>
                           <div class="d-flex flex-column">
-                            <h2 class="m-0 lh-1">3</h2>
-                            <p class="m-0">Surgeries</p>
+                            <h2 class="m-0 lh-1"><?php echo $consultationsCount; ?></h2>
+                            <p class="m-0">Consultations</p>
                           </div>
                         </div>
                         <div class="col-xl-3 d-flex align-items-center">
                           <div class="icon-box lg bg-peach rounded-3 me-3">
-                            <i class="ri-walk-line fs-4"></i>
+                            <i class="ri-building-line fs-4"></i>
                           </div>
                           <div class="d-flex flex-column">
-                            <h2 class="m-0 lh-1">2</h2>
-                            <p class="m-0">Discharges</p>
+                            <h2 class="m-0 lh-1"><?php echo $tenantId; ?></h2>
+                            <p class="m-0">Établissement</p>
                           </div>
                         </div>
                       </div>

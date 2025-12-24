@@ -5,6 +5,28 @@
  * Utilise Bootstrap pour le frontend et fait des appels API vers tunza-api.
  */
 
-// TODO: Implémenter le routage, la gestion de session, et les appels API
-echo "Bienvenue dans TUNZA UI - Interface en développement";
+session_start();
+
+// Configuration de base
+define('API_BASE_URL', 'http://localhost:8080/api/v1'); // URL de tunza-api
+define('TENANT_ID', 1); // TODO: Récupérer depuis session utilisateur
+
+// Routage simple basé sur $_GET['page']
+$page = $_GET['page'] ?? 'dashboard';
+
+switch ($page) {
+    case 'login':
+        require 'public/login.php';
+        break;
+    case 'patients':
+        require 'public/patients.php';
+        break;
+    case 'consultations':
+        require 'public/consultations.php';
+        break;
+    case 'dashboard':
+    default:
+        require 'public/dashboard.php';
+        break;
+}
 ?>
